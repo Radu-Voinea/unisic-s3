@@ -863,6 +863,10 @@ int main(int argc, char *argv[])
     app.setWindowIcon(QIcon(QStringLiteral(":/resources/icons/unisic.svg")));
 #endif
     app.setQuitOnLastWindowClosed(false); // lives in the tray
+    // KDE's tray icon (KStatusNotifierItem) holds a QEventLoopLocker, and Qt
+    // quits when the last one is released. setupTray() deletes and recreates the
+    // icon (update found, language switch), which would end the app.
+    app.setQuitLockEnabled(false);
 
     const bool settingsBatchMode = args.contains(QLatin1String("--export-settings"))
                                    || args.contains(QLatin1String("--import-settings"));
